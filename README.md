@@ -2,14 +2,12 @@
 
 ## 从 GitHub 下载后运行
 
-仓库：`gaolin0621/pi05-rlt-stage1`（私有，接收人需获仓库访问权限）。数据在同仓库 `dataset-v1` Release 的附件，模型从固定的 Hugging Face revision 下载。
+仓库：`gaolin0621/pi05-rlt-stage1`（公开）。数据在同仓库 `dataset-v1` Release 的附件，模型从固定的 Hugging Face revision 下载。
 
 适用条件：Linux x86_64、Python 3.12、支持 CUDA 12.6 的 NVIDIA 驱动；已在 L40 46 GB 验证。全新环境建议预留至少 50 GB 磁盘（包括环境、9.4 GB 基座、数据和检查点峰值）。8 GB 显卡不适用默认配置。
 
 ```bash
-# 先安装 GitHub CLI，并登录有该私有仓库权限的账号
-gh auth login
-gh repo clone gaolin0621/pi05-rlt-stage1
+git clone https://github.com/gaolin0621/pi05-rlt-stage1.git
 cd pi05-rlt-stage1
 
 # 新机器：安装依赖、自动获取模型和数据、校验；不启动训练
@@ -25,7 +23,7 @@ tail -f "$(cat runs/latest_log.txt)"
 
 如果希望单条命令完成准备、smoke 和前台正式训练，可运行 `bash run.sh --data-home "$HOME/rlt-data"`；已有 GPUFree 环境可运行 `bash run.sh --existing-env`。正式训练约需数天，终端需保持运行；后台建议用上面的 start.sh。
 
-若不安装 gh，可手动下载代码与 Release 数据附件，在 bootstrap 参数中加 `--dataset-archive /path/to/uma_dual_piper_merged_stage1.tar`。
+也可手动下载代码与 Release 数据附件，在 bootstrap 参数中加 `--dataset-archive /path/to/uma_dual_piper_merged_stage1.tar`。
 
 ## 训练范围
 

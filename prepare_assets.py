@@ -66,17 +66,19 @@ def main():
         snapshot_download('Shumin001/pi0.5_v1_10k_step',
                           revision='9987e8b7a04bc2c6cdccecd791bffd7346a09043',
                           allow_patterns=['pretrained_model/*'], local_dir=model.parent)
-    # Use exactly the same processor as training, including its Gemma compatibility setting.
-    from transformers import AutoTokenizer
-    try:
-        tokenizer = AutoTokenizer.from_pretrained('google/paligemma-3b-pt-224',
-                                                  tokenizer_type='gemma',local_files_only=True)
-        assert tokenizer.encode('Insert USB')
-    except OSError:
+    # Probe in an offline child: some Transformers versions query model_info
+    # despite local_files_only, unless global offline mode is set before import.
+    import sys
+    probe = "from lerobot.processor.tokenizer_processor import TokenizerProcessorStep; t=TokenizerProcessorStep(tokenizer_name='google/paligemma-3b-pt-224'); assert t.input_tokenizer.encode('Insert USB')"
+    offline = dict(os.environ, HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1')
+    result = subprocess.run([sys.executable, '-c', probe], env=offline,
+                            capture_output=True, text=True)
+    if result.returncode:
         print('Downloading tokenizer. The HF account must have PaliGemma access.', flush=True)
         snapshot_download('google/paligemma-3b-pt-224',
                           revision='35e4f46485b4d07967e7e9935bc3786aad50687c',
                           allow_patterns=['tokenizer*','special_tokens_map.json','added_tokens.json'])
+        subprocess.run([sys.executable, '-c', probe], env=offline, check=True)
     dataset = Path(cfg['dataset_root'])
     if not (dataset/'meta/info.json').exists():
         archive = args.dataset_archive
@@ -87,13 +89,15 @@ def main():
                 repo = json.loads(distribution.read_text())['github_repo']
             if not repo:
                 raise RuntimeError('Pass --repo OWNER/REPO or --dataset-archive PATH')
-            gh = shutil.which('gh')
-            if not gh:
-                raise RuntimeError('Install GitHub CLI and run gh auth login, or supply --dataset-archive')
             cache = ROOT/'downloads';cache.mkdir(exist_ok=True)
-            subprocess.run([gh,'release','download','dataset-v1','--repo',repo,
-                            '--pattern','uma_dual_piper_merged_stage1.tar','--dir',str(cache),'--clobber'],check=True)
+            import urllib.request
             archive = cache/'uma_dual_piper_merged_stage1.tar'
+            url = f'https://github.com/{repo}/releases/download/dataset-v1/{archive.name}'
+            if not archive.exists():
+                temp = archive.with_suffix('.download')
+                with urllib.request.urlopen(url, timeout=120) as src, temp.open('wb') as dst:
+                    shutil.copyfileobj(src, dst)
+                temp.replace(archive)
         extract_dataset(archive,dataset)
     count = verify_dataset(dataset)
     cfg_path.write_text(json.dumps(cfg,indent=2)+'\n')
