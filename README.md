@@ -70,7 +70,7 @@ bash setup_new_environment.sh
 export RLT_PYTHON="$PWD/.venv/bin/python"
 ```
 
-安装脚本末尾会运行 check，因此应先放好模型/数据/tokenizer。该全新环境安装流程尚未在另一台机器实际验证；已验证的是 GPUFree 的 `/opt/pi05-relative/bin/python`。
+安装脚本末尾会运行 check，因此应先放好模型/数据/tokenizer。全新环境的依赖解析已通过；下载安装尚未完成，为优先上传数据而暂停。已验证的是 GPUFree 的 `/opt/pi05-relative/bin/python`。
 
 修改 `config.json` 中的 pi05_path、dataset_root、stage1_dir 为实际路径；默认路径相同则不用改。设置 `HF_HOME` 为包含 hub 子目录的缓存根目录。训练脚本默认离线，避免训练中隐式下载。LeRobot 源码会自动解压到 runtime/source，仅影响本包 PYTHONPATH，不替换部署环境。
 
@@ -123,5 +123,5 @@ bash start.sh --resume /root/gpufree-data/pi05-10k-rlt-training/stage1/last.pt
 - 基座 revision：9987e8b7a04bc2c6cdccecd791bffd7346a09043。
 - model.safetensors SHA256：a11e1f2602534cc0ba54087976dc5d276e234cf42df196dfa0edf51addad1ff4。
 - 实际运行时版本和源码哈希见 runtime/environment.json；运行时含兼容性改动，不能只换成任意 pip lerobot 版本。
-- 已在现有 GPUFree 验证：模型合同与哈希、25 个数据文件哈希、三路视频抽样解码、回合划分和 3 项 CPU 测试。检查日志随包附带。
+- 已在现有 GPUFree 验证：模型合同与哈希、25 个数据文件哈希、三路视频抽样解码、回合划分和 5 项 CPU 测试。检查日志随包附带。
 - 新 10k 基座已通过真实 GPU smoke：micro batch 4 × accumulate 16；所有 407,070,720 个 Token 参数收到梯度，基座无梯度；特征 [4,768,2048]，Token [4,2048]；一次更新 8.93 秒、loss 1.6193，详见 GPU_SMOKE.log。该次验证不保存权重；完整 30k 训练尚未执行。验证可运行不等于承诺收敛或真机插入成功率。
