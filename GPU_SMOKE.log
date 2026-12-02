@@ -1,0 +1,17 @@
+{"phase": "loading_frozen_pi05", "checkpoint": "/root/gpufree-data/models/pi0.5_v1_10k_step/pretrained_model", "config": "config.json", "steps": 30000, "smoke": true, "micro_batch": 4, "accumulate": 16}
+The PI05 model is a direct port of the OpenPI implementation. 
+This implementation follows the original OpenPI structure for compatibility. 
+Original implementation: https://github.com/Physical-Intelligence/openpi
+Loading model from: /root/gpufree-data/models/pi0.5_v1_10k_step/pretrained_model
+✓ Loaded state dict from model.safetensors
+WARNING:root:Vision embedding key might need handling: model.paligemma_with_expert.paligemma.model.vision_tower.vision_model.embeddings.patch_embedding.bias
+WARNING:root:Vision embedding key might need handling: model.paligemma_with_expert.paligemma.model.vision_tower.vision_model.embeddings.patch_embedding.weight
+All keys loaded successfully!
+/opt/pi05-relative/lib/python3.12/site-packages/torch/nn/modules/transformer.py:382: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+{"phase": "token_initialized", "parameters": 407070720, "trainable_parameters": 407070720, "base_trainable_parameters": 0, "base_identity": "369b061d9053ee05ed02e28666369e0566707f1ba1acd5e312d33cf5d8e60bce", "checkpoint_space_gib": 14.13165283203125, "elapsed_s": 139.91335823806003}
+{"phase": "training", "train_frames": 34314, "validation_frames": 4168, "episodes": 201}
+/opt/pi05-relative/lib/python3.12/site-packages/torchvision/io/_video_deprecation_warning.py:5: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+{"phase": "tensor_contract", "targets": [4, 768, 2048], "token": [4, 2048], "prediction": [4, 768, 2048], "base_frozen": true}
+{"step": 1, "train_loss": 1.6192959174513817, "lr": 5.000000000000001e-07, "step_s": 8.933190810959786, "elapsed_s": 152.58272749604657}

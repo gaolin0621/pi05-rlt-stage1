@@ -1,0 +1,12 @@
+{"base_identity": "369b061d9053ee05ed02e28666369e0566707f1ba1acd5e312d33cf5d8e60bce", "checkpoint": "/root/gpufree-data/models/pi0.5_v1_10k_step/pretrained_model", "runtime_source": "/root/gpufree-data/pi05-10k-rlt-stage1-handoff/runtime/source/lerobot", "free_output_gib": 14.056751251220703, "tokenizer_paths": [], "torch_cuda_available": true, "full_parameter_token_training": true, "frozen_pi05": true, "motor_commands": 0}
+{"sha256_verified_files": 25}
+/opt/pi05-relative/lib/python3.12/site-packages/torchvision/io/_video_deprecation_warning.py:5: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+{"sha256_verified_files": 25, "frames": 38482, "episodes": 201, "train_frames": 34314, "validation_frames": 4168, "validation_episodes": [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200], "decoded_frame_indices": [0, 19241, 38481], "camera_roles": ["front", "left_wrist", "right_wrist"], "motor_commands": 0}
+../opt/pi05-relative/lib/python3.12/site-packages/torch/nn/modules/transformer.py:382: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+.
+----------------------------------------------------------------------
+Ran 3 tests in 0.023s
+
+OK

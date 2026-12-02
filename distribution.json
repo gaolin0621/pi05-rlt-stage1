@@ -1,0 +1,7 @@
+{
+  "github_repo": "gaolin0621/pi05-rlt-stage1",
+  "dataset_release": "dataset-v1",
+  "dataset_asset": "uma_dual_piper_merged_stage1.tar",
+  "model_repo": "Shumin001/pi0.5_v1_10k_step",
+  "model_revision": "9987e8b7a04bc2c6cdccecd791bffd7346a09043"
+}
